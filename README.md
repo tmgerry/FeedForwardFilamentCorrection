@@ -44,6 +44,7 @@ Adafruit and Sparkfun use a different flash chip on their boards so the procedur
 1. run in shell `cd klipper`
 1. run in shell `make clean`
 1. run in shell `make menuconfig` and the config menu will open, set the following options
+   1. Check the `Enable extra low-level configuration options` box.
    1. microcontroller architecture `Raspberry Pi RP2040`
    1. No bootloader offset
    1. Flash Chip - `GENERIC_03H with CLKDIV 4`
