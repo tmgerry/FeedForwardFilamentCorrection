@@ -29,8 +29,9 @@ class TelemetryServerAuto:
         self.width_sensor_name = config.get("width_sensor_name", None)
         self.debug_mode = config.getboolean("debug_mode", False)
         self.gcode_console_info = config.getboolean("gcode_console_info", False)
-        self.fan_tracking = config.getboolean("fan_tracking", False)
-        self.temp_fan_tracking = config.getboolean("temp_fan_tracking", False)
+        self.mk3_fan_tracking = config.getboolean("mk3_fan_tracking", False)
+        self.mk4_fan_tracking = config.getboolean("mk4_fan_tracking", False)
+        self.mk4_thermal_project_fan_tracking = config.getboolean("mk4_thermal_project_fan_tracking", False)
         self.sd_card_flush_time = config.get("sd_card_flush_time", 5)
 
         self.width_sensor = None
@@ -38,9 +39,7 @@ class TelemetryServerAuto:
         
         self.data_queue = queue.Queue(maxsize=500) 
         self.is_shutdown = False
-        
-        self.current_header = ""
-        
+                
         # Object placeholders
         self.current_header = ""
         self.initialize_logs = True
@@ -95,12 +94,18 @@ class TelemetryServerAuto:
         if self.width_sensor_name:
             self.width_sensor = self.printer.lookup_object(self.width_sensor_name, default=None)
 
-        if self.fan_tracking:
+        if self.mk3_fan_tracking:
             self.part_fan = self.printer.lookup_object("fan", default=None)
-            self.nozzle_fan = self.printer.lookup_object("heater_fan nozzle_cooling_fan", default=None)
+            self.heatsink_fan = self.printer.lookup_object("heater_fan nozzle_cooling_fan", default=None)
 
-        if self.temp_fan_tracking:
-            self.temp_fan = self.printer.lookup_object("temperature_fan nozzle_cooling_fan", default=None)
+        if self.mk4_thermal_project_fan_tracking:
+            self.part_fan = self.printer.lookup_object("fan", default=None)
+            self.heatsink_fan = self.printer.lookup_object("temperature_fan heatsink_fan", default=None)
+
+        if self.mk4_fan_tracking:
+            self.part_fan = self.printer.lookup_object("fan", default=None)
+            self.heatsink_fan = self.printer.lookup_object("temperature_fan heatsink_fan", default=None)
+            
         
         if self.toolhead:
             self.steppers = self.toolhead.get_kinematics().get_steppers()
@@ -152,7 +157,6 @@ class TelemetryServerAuto:
         if not self.debug_mode:
             state = self.print_stats.state
             if state not in ["printing", "paused"]:
-                # If we were printing and just stopped, send an exit signal to close the file
                 if self.is_printing:
                     self.bed_mesh_params = self._extract_bedmesh()
                     try:
@@ -163,7 +167,6 @@ class TelemetryServerAuto:
                     self.initialize_logs = True
                 return eventtime + 1.0
             
-            # Note that we are actively printing to manage file closures later
             self.is_printing = True
 
         try:
@@ -173,7 +176,6 @@ class TelemetryServerAuto:
             data = {}
             data["timestamp"] = f"{eventtime:.5f}"
             data["timestamp_2"] = f"{time_start}"
-            data["gcode_file"] = f"{self.print_stats.get_status(eventtime).get('filename', 'NA')}"
             data["m117_command"] = f"{self.display_status.get_status(eventtime).get('message', 'NA')}"
 
             # 1. Cartesian position
@@ -226,33 +228,42 @@ class TelemetryServerAuto:
                 data["ext_last_pwm"] = f"{ext_last_pwm:.4f}"
             
             if self.heater_bed and hasattr(self.heater_bed, 'heater'):
-                bed_temp_last = self.heater_bed.heater.smoothed_temp
+                bed_temp_last = self.heater_bed.heater.last_temp
                 bed_temp_smoothed = self.heater_bed.heater.smoothed_temp
-                bed_temp_target = self.heater_bed.heater.smoothed_temp
+                bed_temp_target = self.heater_bed.heater.target_temp
                 bed_temp_last_time = self.heater_bed.heater.last_temp_time
                 data["bed_temp_last_time"] = f"{bed_temp_last_time:.6f}"
                 data["bed_temp_last"] = f"{bed_temp_last:.4f}"
                 data["bed_temp_smoothed"] = f"{bed_temp_smoothed:.4f}"
                 data["bed_temp_target"] = f"{bed_temp_target:.4f}"
 
-            # --- Fan Stats ---
-            if self.temp_fan_tracking:
-                if self.temp_fan:
-                    temp_fan_status = self.temp_fan.get_status(eventtime)
+            # --- Fan Stats ---            
+            if self.mk3_fan_tracking:
+                heatsink_fan_status = self.heatsink_fan.get_status(eventtime) if self.heatsink_fan else {}
+                part_fan_status = self.part_fan.get_status(eventtime) if self.part_fan else {}
                 errorstate = "NA"
-                data['temp_fan_rpm']    = f"{temp_fan_status.get('rpm', errorstate)}"
-                data['temp_fan_pwr']    = f"{temp_fan_status.get('speed', errorstate)}"
-            
-            if self.fan_tracking:
-                if self.nozzle_fan:
-                    nozzle_fan_status = self.nozzle_fan.get_status(eventtime)
-                if self.part_fan:
-                    part_fan_status = self.part_fan.get_status(eventtime)
+                data['heatsink_fan_rpm']  = f"{heatsink_fan_status.get('rpm', errorstate)}"
+                data['heatsink_fan_pwr']  = f"{heatsink_fan_status.get('speed', errorstate)}"
+                data['part_fan_rpm']    = f"{part_fan_status.get('rpm', errorstate)}"
+                data['part_fan_pwr']    = f"{part_fan_status.get('speed', errorstate)}"
+
+            if self.mk4_thermal_project_fan_tracking:
+                heatsink_fan_status = self.heatsink_fan.get_status(eventtime) if self.heatsink_fan else {}
+                part_fan_status = self.part_fan.get_status(eventtime) if self.part_fan else {}
                 errorstate = "NA"
-                data['nozzle_fan_rpm']  = f"{nozzle_fan_status.get('rpm', errorstate):.2f}"
-                data['nozzle_fan_pwr']  = f"{nozzle_fan_status.get('speed', errorstate):.5f}"
-                data['part_fan_rpm']    = f"{part_fan_status.get('rpm', errorstate):.2f}"
-                data['part_fan_pwr']    = f"{part_fan_status.get('speed', errorstate):.5f}"
+                data['heatsink_fan_rpm']    = f"{heatsink_fan_status.get('rpm', errorstate)}"
+                data['heatsink_fan_pwr']    = f"{heatsink_fan_status.get('speed', errorstate)}"
+                data['part_fan_pwr']    = f"{part_fan_status.get('speed', errorstate)}"
+
+            if self.mk4_fan_tracking:
+                heatsink_fan_status = self.heatsink_fan.get_status(eventtime) if self.heatsink_fan else {}
+                part_fan_status = self.part_fan.get_status(eventtime) if self.part_fan else {}
+                errorstate = "NA"
+                data['heatsink_fan_pwr']  = f"{heatsink_fan_status.get('speed', errorstate)}"
+                data['heatsink_temperature']  = f"{heatsink_fan_status.get('temperature', errorstate)}"
+                data['part_fan_rpm']    = f"{part_fan_status.get('rpm', errorstate)}"
+                data['part_fan_pwr']    = f"{part_fan_status.get('speed', errorstate)}"
+
 
             # --- INA228 Power Sensor ---
             if self.power_sensor:
