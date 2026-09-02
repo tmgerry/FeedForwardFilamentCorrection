@@ -4,19 +4,27 @@
 
 # Feed Forward Filament Diameter Correction
 
-![diameter sensor render](/docs/figures/sensor_package_render.png) ![diameter sensor render](/docs/figures/sensor_package_prusa_mk3s.png)
+## MK3 Sensor Package
+<table>
+  <tr>
+    <td><img src="/docs/figures/sensor_package_render.png" alt="diameter sensor render"></td>
+    <td><img src="/docs/figures/sensor_package_prusa_mk3s.png" alt="diameter sensor render prusa mk3s"></td>
+  </tr>
+</table>
 
+## MK4 Sensor Package
+<table>
+  <tr>
+    <td><img src="/docs/figures/sensor_package_mk4.png" alt="diameter sensor mk4"></td>
+    <td><img src="/docs/figures/sensor_package_mk4_section_view.png" alt="diameter sensor mk4 section view"></td>
+  </tr>
+</table>
 
 # Hardware
 
 The sensor is based on the [InFiDEL Filament Diameter Sensor](https://www.printables.com/model/57154-infidel-inline-filament-diameter-estimator-lowcost), with modifications to improve accuracy and precision, as well as compatibility with TMAG5273 Hall Effect Sensor.
 
 ![sensor_section_view](docs/figures/sensor_section_view.png)
-
-## Printed Parts
-
-There are two printed parts in this sensor, they can be printed on a standard FDM Printer, but a resin printer yields higher precision parts. We print our sensors with Formlabs Tough 1500 and Rigid 10k.
-
 
 # Documentation
 

@@ -26,8 +26,12 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
 
 > **Caution:** Do not attempt to remove the IC before the solder on all pins has fully reflowed. Premature removal will rip the solder pads from the printed circuit board (PCB), rendering the board unusable.
 
-<img width="331.5" height="321" alt="Sensor assembly 1" src="/docs/figures/soldering_1.jpg" />
-<img width="321" height="325" alt="Sensor assembly 2" src="/docs/figures/soldering_2.jpg" />
+<table>
+  <tr>
+    <td><img src="/docs/figures/soldering_1.jpg" alt="Sensor assembly 1" width="331.5" height="321"></td>
+    <td><img src="/docs/figures/soldering_2.jpg" alt="Sensor assembly 2" width="321" height="325"></td>
+  </tr>
+</table>
 
 2. Use solder wick and a soldering iron to remove residual solder from the PCB pads. Clean the surface thoroughly with 99% isopropyl alcohol (IPA).
 
@@ -45,8 +49,6 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
 
 3D-printed sensor components may exhibit rough surface finishes. If necessary, smooth the mating surfaces using a circular wet-sanding technique on a flat surface. Rigid 10k parts require extra caution to post-process as they contain glass fibers. Removal as little material as possible.
 
-For simplicity, the sensor assembly is divided into two sub-assemblies:
-
 ### Lever Assembly 
 
 **Required Components:** Sensor lever (2x), magnet (2x), 16mm dowel pin (2x), bearing (6x), cyanoacrylate (super glue), Knipex adjustable wrench/arbor press.
@@ -57,8 +59,12 @@ For simplicity, the sensor assembly is divided into two sub-assemblies:
 
    Press the bearing in until it is fully seated; it should be flush and not protrude into the through-hole when viewed from the side.
 
-<img width="312.25" height="308" alt="Lever assembly 2" src="/docs/figures/sensor_lever_2.jpg" />
-<img width="312.25" height="308" alt="Lever assembly 3" src="/docs/figures/sensor_lever_3.jpg" />
+<table>
+  <tr>
+    <td><img src="/docs/figures/sensor_lever_2.jpg" alt="Lever assembly 2" width="312.25" height="308"></td>
+    <td><img src="/docs/figures/sensor_lever_3.jpg" alt="Lever assembly 3" width="312.25" height="308"></td>
+  </tr>
+</table>
 
 2. Align a 16mm dowel pin with the lever's pivot hole and the bearing.
 
@@ -80,16 +86,19 @@ For simplicity, the sensor assembly is divided into two sub-assemblies:
 
 6. Apply a small drop of cyanoacrylate adhesive into the recess at the tip of the sensor lever and seat the magnet.
 
-<img width="403.5" height="353.75" alt="Lever assembly 7" src="/docs/figures/sensor_lever_7.jpg" />
-<img width="348.75" height="348.5" alt="Lever assembly 8" src="/docs/figures/sensor_lever_8.jpg" />
+<table>
+  <tr>
+    <td><img src="/docs/figures/sensor_lever_7.jpg" alt="Lever assembly 7" width="403.5" height="353.75"></td>
+    <td><img src="/docs/figures/sensor_lever_8.jpg" alt="Lever assembly 8" width="348.75" height="348.5"></td>
+  </tr>
+</table>
 
 7. Repeat steps 1–5 for the second lever.
 
----
 
 ### Sensor Body Assembly 
 
-1. Press or tap four heat set inserts into the four mounting holes on the bottom of the sensor body. *(Note, these are NOT being applied to the Formlabs printed part with heat)* Driving them with an extra screw can facilitate this process. The inserts should be seated as deeply as the cavity allows.
+1. Apply a small drop of cyanoacrylate glue to the exterior of the heat set insert. Press or tap the inserts into the four mounting holes on the bottom of the sensor body. *(Note, these are NOT being applied to the Formlabs printed part with heat)* Driving them with an extra screw can facilitate this process. The inserts should be seated as deeply as the cavity allows.
 
 <img width="307.75" height="307.75" alt="Sensor body assembly 1" src="/docs/figures/sensor_base_1.jpg" />
 
@@ -103,18 +112,30 @@ For simplicity, the sensor assembly is divided into two sub-assemblies:
 
 3. Apply cyanoacrylate adhesive to the alignment bosses on the top of the sensor body and press the assembled TMAG5273 sensor board into place.
 
-<img width="346.75" height="346.5" alt="Sensor body assembly 4" src="/docs/figures/sensor_base_4.jpg" />
-<img width="346.75" height="346.75" alt="Sensor body assembly 5" src="/docs/figures/sensor_base_5.jpg" />
+<table>
+  <tr>
+    <td><img src="/docs/figures/sensor_base_4.jpg" alt="Sensor body assembly 4" width="346.75" height="346.5"></td>
+    <td><img src="/docs/figures/sensor_base_5.jpg" alt="Sensor body assembly 5" width="346.75" height="346.75"></td>
+  </tr>
+</table>
 
 4. Position one of the lever assemblies into the cavity of the sensor body. Align the pivot holes and press a dowel pin through the sensor body and the lever's side bearings.
 
-<img width="326" height="324.25" alt="Sensor body assembly 6" src="/docs/figures/sensor_base_6.jpg" />
-<img width="362.75" height="325.75" alt="Sensor body assembly 7" src="/docs/figures/sensor_base_7.jpg" />
+<table>
+  <tr>
+    <td><img src="/docs/figures/sensor_base_6.jpg" alt="Sensor body assembly 6" width="326" height="324.25"></td>
+    <td><img src="/docs/figures/sensor_base_7.jpg" alt="Sensor body assembly 7" width="362.75" height="325.75"></td>
+  </tr>
+</table>
 
 5. Insert the spring into the designated channel at the front of the sensor. Thread the set screw into the channel behind the spring to secure it (the drive socket of the screw should face outward).
 
-<img width="338.25" height="338.25" alt="Sensor body assembly 8" src="/docs/figures/sensor_base_8.jpg" />
-<img width="338.25" height="338.25" alt="Sensor body assembly 9" src="/docs/figures/sensor_base_9.jpg" />
+<table>
+  <tr>
+    <td><img src="/docs/figures/sensor_base_8.jpg" alt="Sensor body assembly 8" width="338.25" height="338.25"></td>
+    <td><img src="/docs/figures/sensor_base_9.jpg" alt="Sensor body assembly 9" width="338.25" height="338.25"></td>
+  </tr>
+</table>
 
 6. Repeat steps 4–5 for the second sensor.
 
@@ -139,7 +160,7 @@ The calibration area must be free of stray magnetic fields, as the sensors rely 
 * (1x) 0.0690 Class Z No Go Gauge ([McMASTER-CARR](https://www.mcmaster.com/23065A674-23065A069/))
 * (1x) 0.0710 Class Z No Go Gauge ([McMASTER-CARR](https://www.mcmaster.com/23065A674-23065A071/))
 
-![Sensor Calibration](docs/figures/calibration_image_1.jpg)
+![Sensor Calibration](/docs/figures/calibration_image_1.jpg)
 
 **Setup**
 
@@ -174,7 +195,6 @@ Sensors must not have any PTFE tubing guides installed during this step, as they
 
 <!-- TODO: Add printed parts list and instructions for mounting hardware -->
 
----
 
 # Electronics Setup
 
@@ -203,7 +223,7 @@ Install **64-bit Raspberry Pi OS Lite** (No GUI).
 
 <img width="458.5" height="480.5" alt="KIAUH Installed Status" src="/docs/figures/kiauh_3.png" />
 
----
+
 
 ## Misc. Setup Steps
 
@@ -351,7 +371,9 @@ cal_intercept_2: 2.067393   # Sensor 1
 
 
 
-# MISC Information
+# Miscellaneous Information
+
+Below is information collected that is important.
 
 ## Nextruder (Extruder)
 
@@ -360,7 +382,7 @@ The xBuddy board has a HEATER_ENABLE pin (seen on left side of page 1 of the sch
 This "HEATER_ENABLE" pin can be called by `PG10` for use in klipper configurations, and in the schematic it is labeled as `PG10_HEATER-ENABLE` in the schematics
 
 ### Thermistor Hardware Filter Switch??
-Pin PE14 seems to activate some hardware filter/pullups that affect temp readings from both the Hot end and Heat break thermistor.
+Pin PE14 seems to activate some hardware filter/pullups that affect temp readings from both the Hot end and Heat break thermistor. These are currently being ignored.
 
 ### Load Cell Probe Accuracy -
 With the following configuration - Running `PROBE_ACCURACY` Test yielded these results - 
