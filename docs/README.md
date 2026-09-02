@@ -26,8 +26,8 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
 
 > **Caution:** Do not attempt to remove the IC before the solder on all pins has fully reflowed. Premature removal will rip the solder pads from the printed circuit board (PCB), rendering the board unusable.
 
-<img width="331.5" height="321" alt="Sensor assembly 1" src="docs/figures/soldering_1.jpg" />
-<img width="321" height="325" alt="Sensor assembly 2" src="docs/figures/soldering_2.jpg" />
+<img width="331.5" height="321" alt="Sensor assembly 1" src="/docs/figures/soldering_1.jpg" />
+<img width="321" height="325" alt="Sensor assembly 2" src="/docs/figures/soldering_2.jpg" />
 
 2. Use solder wick and a soldering iron to remove residual solder from the PCB pads. Clean the surface thoroughly with 99% isopropyl alcohol (IPA).
 
@@ -39,7 +39,7 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
 
 6. If performing this process in bulk, the sensor can be connected to a microcontroller loaded with the calibration firmware (programmed to connect to address `0x78`). Pass a small magnet around the sensor to verify correct functionality.
 
-<img width="317.25" height="305.5" alt="Sensor body assembly soldering" src="docs/figures/soldering_3.jpg" />
+<img width="317.25" height="305.5" alt="Sensor body assembly soldering" src="/docs/figures/soldering_3.jpg" />
 
 ## Sensor Assembly
 
@@ -53,20 +53,20 @@ For simplicity, the sensor assembly is divided into two sub-assemblies:
 
 1. Insert a bearing into the central notch of the sensor lever.
 
-<img width="297.25" height="287.75" alt="Lever assembly 1" src="docs/figures/sensor_lever_1.jpg" />
+<img width="297.25" height="287.75" alt="Lever assembly 1" src="/docs/figures/sensor_lever_1.jpg" />
 
    Press the bearing in until it is fully seated; it should be flush and not protrude into the through-hole when viewed from the side.
 
-<img width="312.25" height="308" alt="Lever assembly 2" src="docs/figures/sensor_lever_2.jpg" />
-<img width="312.25" height="308" alt="Lever assembly 3" src="docs/figures/sensor_lever_3.jpg" />
+<img width="312.25" height="308" alt="Lever assembly 2" src="/docs/figures/sensor_lever_2.jpg" />
+<img width="312.25" height="308" alt="Lever assembly 3" src="/docs/figures/sensor_lever_3.jpg" />
 
 2. Align a 16mm dowel pin with the lever's pivot hole and the bearing.
 
-<img width="237.5" height="236" alt="Lever assembly 4" src="docs/figures/sensor_lever_4.jpg" />
+<img width="237.5" height="236" alt="Lever assembly 4" src="/docs/figures/sensor_lever_4.jpg" />
 
    Use a flat tool, such as the side of an Knipex adjustable wrench, to press the pin fully into the lever assembly.
 
-<img width="395.75" height="242.75" alt="Lever assembly 5" src="docs/figures/sensor_lever_5.jpg" />
+<img width="395.75" height="242.75" alt="Lever assembly 5" src="/docs/figures/sensor_lever_5.jpg" />
 
    Ensure the pin is flush with the exterior surface.
 
@@ -74,14 +74,14 @@ For simplicity, the sensor assembly is divided into two sub-assemblies:
 
 4. Press the bearing in until flush, ensuring it does not protrude. Repeat this process on the opposite side to complete the lever assembly.
 
-<img width="346.5" height="349.25" alt="Lever assembly 6" src="docs/figures/sensor_lever_6.jpg" />
+<img width="346.5" height="349.25" alt="Lever assembly 6" src="/docs/figures/sensor_lever_6.jpg" />
 
 5. Ensure that the magnet used in this step is oriented properly. Another TMAG sensor connected to a microcontroller with calibration firmware can be used to verify this but you want the magnet to generate a positive reading on the sensor as it gets closer.
 
 6. Apply a small drop of cyanoacrylate adhesive into the recess at the tip of the sensor lever and seat the magnet.
 
-<img width="403.5" height="353.75" alt="Lever assembly 7" src="docs/figures/sensor_lever_7.jpg" />
-<img width="348.75" height="348.5" alt="Lever assembly 8" src="docs/figures/sensor_lever_8.jpg" />
+<img width="403.5" height="353.75" alt="Lever assembly 7" src="/docs/figures/sensor_lever_7.jpg" />
+<img width="348.75" height="348.5" alt="Lever assembly 8" src="/docs/figures/sensor_lever_8.jpg" />
 
 7. Repeat steps 1–5 for the second lever.
 
@@ -91,30 +91,30 @@ For simplicity, the sensor assembly is divided into two sub-assemblies:
 
 1. Press or tap four heat set inserts into the four mounting holes on the bottom of the sensor body. *(Note, these are NOT being applied to the Formlabs printed part with heat)* Driving them with an extra screw can facilitate this process. The inserts should be seated as deeply as the cavity allows.
 
-<img width="307.75" height="307.75" alt="Sensor body assembly 1" src="docs/figures/sensor_base_1.jpg" />
+<img width="307.75" height="307.75" alt="Sensor body assembly 1" src="/docs/figures/sensor_base_1.jpg" />
 
 2. Insert a bearing into the designated recess on the bottom of the sensor body.
 
-<img width="352" height="337" alt="Sensor body assembly 2" src="docs/figures/sensor_base_2.jpg" />
+<img width="352" height="337" alt="Sensor body assembly 2" src="/docs/figures/sensor_base_2.jpg" />
 
    Press the dowel pin completely into place until fully seated. If this step requires an excessive amount of force, insert one of the dowel pins into a hand drill, and drill the pin into the whole 1-2 times to increase the hole size without removing excess material. Repeat this step as necessary. Pins should require force to press in to ensure accurate measurements from the sensor. 
 
-<img width="300.75" height="280.75" alt="Sensor body assembly 3" src="docs/figures/sensor_base_3.jpg" />
+<img width="300.75" height="280.75" alt="Sensor body assembly 3" src="/docs/figures/sensor_base_3.jpg" />
 
 3. Apply cyanoacrylate adhesive to the alignment bosses on the top of the sensor body and press the assembled TMAG5273 sensor board into place.
 
-<img width="346.75" height="346.5" alt="Sensor body assembly 4" src="docs/figures/sensor_base_4.jpg" />
-<img width="346.75" height="346.75" alt="Sensor body assembly 5" src="docs/figures/sensor_base_5.jpg" />
+<img width="346.75" height="346.5" alt="Sensor body assembly 4" src="/docs/figures/sensor_base_4.jpg" />
+<img width="346.75" height="346.75" alt="Sensor body assembly 5" src="/docs/figures/sensor_base_5.jpg" />
 
 4. Position one of the lever assemblies into the cavity of the sensor body. Align the pivot holes and press a dowel pin through the sensor body and the lever's side bearings.
 
-<img width="326" height="324.25" alt="Sensor body assembly 6" src="docs/figures/sensor_base_6.jpg" />
-<img width="362.75" height="325.75" alt="Sensor body assembly 7" src="docs/figures/sensor_base_7.jpg" />
+<img width="326" height="324.25" alt="Sensor body assembly 6" src="/docs/figures/sensor_base_6.jpg" />
+<img width="362.75" height="325.75" alt="Sensor body assembly 7" src="/docs/figures/sensor_base_7.jpg" />
 
 5. Insert the spring into the designated channel at the front of the sensor. Thread the set screw into the channel behind the spring to secure it (the drive socket of the screw should face outward).
 
-<img width="338.25" height="338.25" alt="Sensor body assembly 8" src="docs/figures/sensor_base_8.jpg" />
-<img width="338.25" height="338.25" alt="Sensor body assembly 9" src="docs/figures/sensor_base_9.jpg" />
+<img width="338.25" height="338.25" alt="Sensor body assembly 8" src="/docs/figures/sensor_base_8.jpg" />
+<img width="338.25" height="338.25" alt="Sensor body assembly 9" src="/docs/figures/sensor_base_9.jpg" />
 
 6. Repeat steps 4–5 for the second sensor.
 
@@ -125,7 +125,7 @@ For simplicity, the sensor assembly is divided into two sub-assemblies:
 
 8. Using an appropriately sized drill bit, (we use a center drill) chamfer the inner diameter of both ends of all three PTFE segments to create a smooth filament guide funnel. Do not glue the PTFE tubes into the sensor body.
 
-<img width="510.75" height="344.75" alt="Sensor body assembly 10" src="docs/figures/sensor_base_10.jpg" />
+<img width="510.75" height="344.75" alt="Sensor body assembly 10" src="/docs/figures/sensor_base_10.jpg" />
 
 ### Sensor Calibration
 
@@ -189,11 +189,11 @@ Install **64-bit Raspberry Pi OS Lite** (No GUI).
 1. Open an SSH terminal to the Raspberry Pi. Follow the instructions on the [KIAUH (Klipper Installation And Update Helper) repository](https://github.com/dw-0/kiauh) to download the script.
 2. Launch KIAUH by executing `./kiauh/kiauh.sh` in the terminal.
 
-<img width="482" height="488" alt="KIAUH Main Menu" src="docs/figures/kiauh_1.png" />
+<img width="482" height="488" alt="KIAUH Main Menu" src="/docs/figures/kiauh_1.png" />
 
 3. Enter `1` to access the Installation menu. 
 
-<img width="472" height="319.5" alt="KIAUH Installation Menu" src="docs/figures/kiauh_2.png" />
+<img width="472" height="319.5" alt="KIAUH Installation Menu" src="/docs/figures/kiauh_2.png" />
 
 4. You will need to install **Klipper (1)**, **Moonraker (2)**, and **Mainsail (3)**.
 5. Press `1` to install Klipper. When prompted for the number of instances, enter `1`. If warned that the "current user is not in the group," enter `y` to proceed. Upon completion, you will return to the Installation menu.
@@ -201,7 +201,7 @@ Install **64-bit Raspberry Pi OS Lite** (No GUI).
 7. Press `3` to install Mainsail. When prompted to "use special macros" (the standard Mainsail config file), enter `y`. When asked for the port Mainsail should be served on, press `Enter` to accept the default.
 8. Once all installations are complete, press `b` to return to the KIAUH main menu, which will now display your installed components.
 
-<img width="458.5" height="480.5" alt="KIAUH Installed Status" src="docs/figures/kiauh_3.png" />
+<img width="458.5" height="480.5" alt="KIAUH Installed Status" src="/docs/figures/kiauh_3.png" />
 
 ---
 
