@@ -1,0 +1,240 @@
+---
+title: 'Production Sensor Calibration Report'
+subtitle: '' 
+date: '`r format(Sys.time(), "%d %B, %Y")`'
+header-includes:
+  - \usepackage{float}
+output:
+  pdf_document:
+    number_sections: true
+---
+
+\newpage
+\tableofcontents
+\listoftables
+\newpage
+
+```{r setup_environment, include=FALSE, message=FALSE}
+# Load Packages and setup Environment
+library(knitr)
+library(tidyverse)
+library(ggplot2)
+library(dplyr)
+library(latex2exp)
+library(glue)
+library(fs)
+library(paletteer)
+library(zoo)
+library(pracma)
+library(scales)
+# ____________
+```
+
+# Calibration Methods
+
+The sensors were calibrated by loading each pin into the sensor, so that it is only just touching the point between each bearings so the pin is not over-constrained. 100 samples is collected for each pin size in each sensor. 50 of those samples are taken at the maximum reading, and 50 of those samples are taken at the minimum reading. The purpose of taking samples at min and max reading is to include the variances in the tolerances of the outer diameter of the pin and bearings into the calibration, so that the linear regression can smooth out these variances. This does have an affect on some of the data below, especially plots related to noise. The actual sensor noise floor is far lower, but it is important to capture the extremes of values that can be collected for the same diameter calibration pin.
+
+The min and max values are identified by monitoring the sensor output, and rotating the pin and bearing while ensuring that the pin is still only touching the tangents of the bearing surfaces and is not over-constrained.
+
+# Data Import
+
+```{r data_import_function}
+load_sensor_data <- function(filename_) {
+  data <- read_csv(filename_) %>%
+    pivot_longer(cols = everything()) %>%
+    rename(pin = name,
+           bits = value) %>%
+    mutate(pin = as.double(pin)*25.4,
+           pin_factor = as.factor(pin),
+           type = filename_)
+  
+  data_lm <- data %>%
+    lm(formula= bits~pin)
+  slope <- data_lm[1]$coefficients[2]
+  intercept <- (data_lm[1]$coefficients[1])/(-slope)
+  
+  data <- data %>%
+    mutate(mm = (bits/(slope))+intercept,
+           error_mm = pin-mm,
+           cal_slope = slope,
+           cal_inter = intercept)
+  return(data)
+}
+```
+
+## Loading Sensor Data
+
+``` {r data_import, message=FALSE}
+getwd()
+sens_00 <- load_sensor_data("sensor_00.csv") 
+sens_01 <- load_sensor_data("sensor_01.csv") 
+
+```
+
+##  Combining Datasets
+
+``` {r combined_data}
+combined = bind_rows(sens_00,sens_01)
+```
+
+
+# Results
+
+## Primary Calibration Plot
+
+``` {r mm_to_mm_plot, echo = FALSE, message=FALSE, fig.height = 11, fig.width = 8}
+offset <- 0.005
+lower <- 1.68
+upper <- 1.81
+combined %>%
+ggplot(aes(x=pin,y=mm)) +
+  geom_point(color = '#56903A',fill= '#56903A', shape=21, size = 3, alpha=.1) +
+  # geom_smooth(method = "lm")+
+  facet_wrap(~type,ncol=1)+
+  annotate(geom = "segment", x = lower, y = lower, xend = upper, yend = upper,color='#BAE5F9', size = 1.25) +
+  annotate(geom = "segment", x = lower, y = lower-offset, xend = upper, yend = upper-offset, linetype="dashed",color='#C56C39') +
+  annotate(geom = "segment", x = lower, y = lower+offset, xend = upper, yend = upper+offset, linetype="dashed",color='#C56C39') +
+  labs(x = "Calibration Pin (mm)",
+       y = "Sensor Output (mm)",
+       title = "Sensor Calibration Results",
+       subtitle = "With +- 0.005 mm dashed lines") + 
+  theme_light()
+
+# ggsave("Calibration_Results.png")
+```
+
+
+## Accuracy Error
+
+``` {r boxplot_single, echo = FALSE, message=FALSE}
+combined %>%
+  # filter(pin_factor == 1.8034) %>%
+  # filter(pin_factor == 1.7526) %>%
+  filter(pin_factor == 1.6891) %>%
+ggplot() +
+  geom_boxplot(aes(x= type, y = mm, color = type, fill = pin_factor), alpha=.2) +
+  labs(title = "Boxplot of sensor Error",
+       y = "Error (mm)",
+       x = "Sensor",
+       subtitle = "~30 Samples per sensor per pin") +
+  facet_wrap(~pin_factor,ncol=1) + 
+  theme_light()
+```
+
+
+``` {r boxplot_all_facet, echo = FALSE, message=FALSE, fig.height=10, fig.width=8}
+combined %>%
+ggplot() +
+  geom_boxplot(aes(x= type, y = error_mm, color = type, fill = type), alpha=.2) +
+  # geom_boxplot(data = new_sensor_var, aes(x = 1, y = error, color = "Variance", fill = "Variance"), alpha=.2) +
+  labs(title = "Boxplot of Sensor Error ",
+       subtitle = "By Calibration Pin",
+       y = "Error (mm)",
+       x = "Sensor") + 
+  facet_wrap(~pin_factor,ncol=1) +
+  # ylim(c(-0.0,0.01)) +
+  theme_light() +
+  theme(legend.position="bottom")
+
+# ggsave("Sensor_Error.png")
+```
+
+
+
+
+
+``` {r boxplot_error, echo = FALSE, message=FALSE}
+combined %>%
+ggplot() +
+  geom_boxplot(aes(x= type, y = error_mm, color = type, fill = type), alpha=.2) +
+  # geom_boxplot(data = new_sensor_var, aes(x = 1, y = error, color = "Variance", fill = "Variance"), alpha=.2) +
+  labs(title = "Boxplot of Sensor Error Total",
+       subtitle = "Includes Error For Every Pin",
+       y = "Error (mm)",
+       x = "Sensor") + 
+  ylim(c(-0.01,0.01)) +
+  theme_light()
+```
+
+
+``` {r density_plot_err, echo=FALSE}
+combined %>%
+  ggplot(aes(x = error_mm, color = type, fill = type)) +
+  geom_density(alpha = .2) + 
+  labs(title = "Density Plot of Sensor Error",
+       subtitle = "Includes Error For Every Pin",
+       y = "Density",
+       x = "Error (mm)") + 
+  theme_light()
+
+```
+
+## Noise Table
+
+``` {r noise_table, echo=FALSE, fig.height=11, fig.width = 8}
+noise_data <- combined %>%
+  group_by(type,pin_factor) %>%
+  summarise(stand_dev = std(mm),
+            pin = pin[1],
+            limit_of_detection = (mean(mm)-pin)+3*stand_dev,
+            limit_of_quantif = (mean(mm)-pin)+5*stand_dev)
+# noise_data
+
+noise_data %>%
+  
+ggplot(aes(x=pin_factor,y=stand_dev, color=pin_factor, fill=pin_factor))+
+  geom_col(alpha = .5) +
+  facet_wrap(~type,ncol=1) +
+  labs(title = "Sensor Noise by Pin Size",
+       subtitle = "Standard Deviation of Calibration Samples",
+       y = "Standard Deviation (mm)",
+       x = "Calibration Pin Size (mm)",
+       color = "Calibration Pin Size (mm)",
+       fill = "Calibration Pin Size (mm)") +
+  theme_light()
+
+```
+
+``` {r combined_bar_plot, echo=FALSE}
+
+noise_data %>%
+  ggplot(aes(x=pin_factor,y=stand_dev,color = type, fill=type))+
+  # facet_wrap(~type,ncol=1) +
+  theme_light() + 
+  labs(title = "Column Chart of Sensor Noise Floor",
+        x = "Calibration Pin Size (mm)",
+       y = "Standard Deviation of Samples (mm)",
+       color = "Sensor",
+       fill = "Sensor") +
+  geom_col(alpha=.2, position="dodge")
+
+```
+
+
+
+# Calibration Data
+
+``` {r cal_table, echo=FALSE}
+cal_data <- combined %>%
+  group_by(type) %>%
+  summarise(cal_slope = 1/cal_slope[1],
+            # klipper_slope = cal_slope[1],
+            cal_intercept = cal_inter[1],
+            min_range = 32768*cal_slope+cal_intercept)
+cal_data
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
