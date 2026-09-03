@@ -6,7 +6,7 @@
 
 ## Diameter Sensors
 
-### Tolerance Checks
+### Component Tolerance Checks
 
 Ensuring that the undersized 3mm dowel pins are compatible with the specific bearings used in the diameter sensor is critical for a smooth assembly process. Verify this compatibility by sliding the bearing onto the 3mm pin. The fit should exhibit minimal play, and the bearing should slide onto the pin with negligible force. (Note: The pins will require force when installed into the printed parts due to an interference fit.) 
 
@@ -98,11 +98,15 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
 
 ### Sensor Body Assembly 
 
-1. Apply a small drop of cyanoacrylate glue to the exterior of the heat set insert. Press or tap the inserts into the four mounting holes on the bottom of the sensor body. *(Note, these are NOT being applied to the Formlabs printed part with heat)* Driving them with an extra screw can facilitate this process. The inserts should be seated as deeply as the cavity allows.
+1. Properly sand and post process the sensor to ensure that the sensor fitment in the bracket is correct. The Form Prints tend to come out extra tall compared to as designed dimensions so this sanding is critical to ensure a smooth filament path through the whole system. The fitment of this step can be verified by test  A sensor that requires more sanding is shown below.
+
+<img width="400" height="300" alt="Sensor body assembly 1" src="/docs/figures/sensor_base_11.png" />
+
+2. Apply a small drop of cyanoacrylate glue to the exterior of the heat set insert. Press or tap the inserts into the four mounting holes on the bottom of the sensor body. *(Note, these are NOT being applied to the Formlabs printed part with heat)* Driving them with an extra screw can facilitate this process. The inserts should be seated as deeply as the cavity allows.
 
 <img width="307.75" height="307.75" alt="Sensor body assembly 1" src="/docs/figures/sensor_base_1.jpg" />
 
-2. Insert a bearing into the designated recess on the bottom of the sensor body.
+3. Insert a bearing into the designated recess on the bottom of the sensor body.
 
 <img width="352" height="337" alt="Sensor body assembly 2" src="/docs/figures/sensor_base_2.jpg" />
 
@@ -110,7 +114,7 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
 
 <img width="300.75" height="280.75" alt="Sensor body assembly 3" src="/docs/figures/sensor_base_3.jpg" />
 
-3. Apply cyanoacrylate adhesive to the alignment bosses on the top of the sensor body and press the assembled TMAG5273 sensor board into place.
+4. Apply cyanoacrylate adhesive to the alignment bosses on the top of the sensor body and press the assembled TMAG5273 sensor board into place.
 
 <table>
   <tr>
@@ -119,7 +123,7 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
   </tr>
 </table>
 
-4. Position one of the lever assemblies into the cavity of the sensor body. Align the pivot holes and press a dowel pin through the sensor body and the lever's side bearings.
+5. Position one of the lever assemblies into the cavity of the sensor body. Align the pivot holes and press a dowel pin through the sensor body and the lever's side bearings.
 
 <table>
   <tr>
@@ -128,7 +132,7 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
   </tr>
 </table>
 
-5. Insert the spring into the designated channel at the front of the sensor. Thread the set screw into the channel behind the spring to secure it (the drive socket of the screw should face outward).
+6. Insert the spring into the designated channel at the front of the sensor. Thread the set screw into the channel behind the spring to secure it (the drive socket of the screw should face outward).
 
 <table>
   <tr>
@@ -137,14 +141,14 @@ Each printer requires two sensors. However, the sensors sourced from SparkFun sh
   </tr>
 </table>
 
-6. Repeat steps 4–5 for the second sensor.
+7. Repeat steps 4–5 for the second sensor.
 
-7. The input side of the sensor corresponds to the location of the IC. Prepare three segments of PTFE tubing:
+8. The input side of the sensor corresponds to the location of the IC. Prepare three segments of PTFE tubing:
    * **Segment 1:** Bridges the two sensors. Cut to length to fit the output of the first sensor and the input of the second.
    * **Segment 2:** Feeds the input of the first sensor. Cut so it does not protrude excessively.
    * **Segment 3:** Exits the output of the second, upper, sensor. (The sensor with **0x78** address) Cut so it does not protrude excessively.
 
-8. Using an appropriately sized drill bit, (we use a center drill) chamfer the inner diameter of both ends of all three PTFE segments to create a smooth filament guide funnel. Do not glue the PTFE tubes into the sensor body.
+9. Using an appropriately sized drill bit, (we use a center drill) chamfer the inner diameter of both ends of all three PTFE segments to create a smooth filament guide funnel. Do not glue the PTFE tubes into the sensor body.
 
 <img width="510.75" height="344.75" alt="Sensor body assembly 10" src="/docs/figures/sensor_base_10.jpg" />
 
@@ -178,7 +182,7 @@ Sensors must not have any PTFE tubing guides installed during this step, as they
    
    ![Calibration Arduino IDE](/docs/figures/calibration_arduino_ide.png)
 
-4. Place the first calibration gauge into the sensor. Ensure the gauge rests entirely between the two measurement bearings but is not pushed past the operational bounds of the sensor. `<!-- TODO: Add reference image for gauge insertion -->`
+4. Place the first calibration gauge into the sensor. Ensure the gauge rests entirely between the two measurement bearings but is not pushed past the operational bounds of the sensor.
 5. Wait for the readings to stabilize, ensuring your hands are removed from the pin to prevent thermal or physical interference.
 6. Once stable, clear the serial terminal and wait for it to populate with new sensor data. (Ensure auto-scroll is disabled.)
 7. Highlight the contents of the terminal, copy the data, and paste it into the open `.csv` file. 
@@ -187,13 +191,50 @@ Sensors must not have any PTFE tubing guides installed during this step, as they
 10. When collecting data for the subsequent pin sizes, paste the data under the corresponding column header. While order is not strictly critical, calibrating sequentially reduces the risk of manual data entry errors.
 11. Once data collection is complete for both sensors, save the `.csv` files and execute the calibration script.
 12. **For multi-printer setups:** Duplicate the `calibration_script` folder and rename it using zero-padded numbering (e.g., `calibration_script_printer_01`). Inside the folder, rename each sensor's `.csv` file to reflect its unique serial number (e.g., Printer 30 would use `sensor_59.csv` and `sensor_60.csv`). Update the `data_import` block within the script to reference the correct file names.
-13. Verify that the calibration results are satisfactory, paying close attention to the lower limit and signal noise measurements. `<!-- TODO: Include acceptable threshold values for the lower limit and noise -->`
+13. Verify that the calibration results are satisfactory, paying close attention to the lower limit and signal noise measurements.
 
 ## Mounting Hardware
 
 ### Printed Parts
 
-<!-- TODO: Add printed parts list and instructions for mounting hardware -->
+The sensors are mounted to the printer using three FDM-printed parts. These parts should be printed with PETG filament using Prusa's default 0.2mm layer height "SPEED" profile with 15% infill.
+
+1. Using a heated soldering iron, press heat-set inserts into the base: four on top (excluding the center hole) and three on the arms.
+
+<table>
+  <tr>
+    <td><img src="/docs/figures/bracket_1.png" alt="Sensor Bracket 1" width="300" height="400"></td>
+    <td><img src="/docs/figures/bracket_2.png" alt="Sensor Bracket 2" width="300" height="400"></td>
+  </tr>
+</table>
+
+2. Remove the back plate of the extruder and replace it with the custom back plate. The three original screws should be reused in the same positions.
+
+<img width="300" height="400" alt="Sensor bracket assembly 3" src="/docs/figures/bracket_3.png" />
+
+3. Fit the base plate onto the extruder head, aligning the filament input holes and matching the arms to the back plate. Secure the back plate and base together using three screws.
+
+4. Position the diameter sensor bracket using the four corner holes, and tighten the screws.
+
+<img width="300" height="400" alt="Sensor bracket assembly 4" src="/docs/figures/bracket_4.png" />
+
+5. Connect a medium-length Qwiic cable (three are included per kit) to the right side of the bottom sensor. Connect the other end of this cable to the right side of the upper sensor. On the left side of the upper sensor, connect a short Qwiic cable. This completes the sensor daisy chain.
+
+6. Ensure the PTFE tubing is attached and properly bridges the connection between both sensors.
+
+7. With the bracket mounted to the printer, tuck the Qwiic cable into the pocket and over the lip as shown below. Route the other Qwiic connector cable out through the back hole of the sensor bracket.
+
+<img width="300" height="400" alt="Sensor bracket assembly 5" src="/docs/figures/bracket_5.png" />
+
+8. Secure both diameter sensors using eight M3 x 8mm screws.
+
+9. Slot the microcontroller into the back of the bracket. Attach the short Qwiic cable to the bottom connector and the USB-C cable to the top connector.
+
+<img width="300" height="400" alt="Sensor bracket assembly 6" src="/docs/figures/bracket_6.png" />
+
+10. Thread a zip tie through the tab and around the USB-C cable, then tighten and trim it. The natural strain of the cable helps keep the microcontroller secured during printing, but a small dab of hot glue can be added for additional security.
+
+<img width="300" height="400" alt="Sensor bracket assembly 7" src="/docs/figures/bracket_7.png" />
 
 
 # Electronics Setup
