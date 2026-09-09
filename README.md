@@ -1,6 +1,14 @@
 # Colorado State University - Prawel Lab
 
+This open-source equipment and software was developed at Colorado State University under the direction of Dr. David Prawel.
+
+**Core Contributors -**
+
+Daniel Zhou, Eric Rhubtsov, Daniel Watling, Madeline Potter, Mia Allen, Aidan Bracy.
+
 ![csu logo](/docs/figures/csu_logo.png)
+
+
 
 # Feed Forward Filament Diameter Correction
 
