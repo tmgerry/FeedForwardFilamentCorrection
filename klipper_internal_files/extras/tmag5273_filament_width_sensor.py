@@ -355,6 +355,7 @@ class TMAGHallFilamentWidthSensor:
                         percentage = self.nominal_filament_dia**2 / (self.filament_width_1 * self.filament_width_2) * 100
                         self.last_filament_flow_rate = percentage
                         self._TMAG_M221_BYPASS(percentage / 100)
+                        self.flow_defaulted = False
                 else:
                     if not self.flow_defaulted:
                         self.gcode.run_script("M221 S100")
@@ -625,10 +626,6 @@ class TMAGHallFilamentWidthSensor:
             response = "Filament width sensor is already Off"
         else:
             self.is_active = False
-            # Stop extrude factor update timer
-            self.reactor.update_timer(self.extrude_factor_update_timer,
-                                      self.reactor.NEVER)
-            # Clear filament array
             self.filament_array_1 = []
             self.filament_array_2 = []
             # Set extrude multiplier to 100%
