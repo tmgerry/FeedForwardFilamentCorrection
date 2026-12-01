@@ -412,7 +412,7 @@ cal_intercept_2: 2.067393   # Sensor 1
 
 ## Setting Diameter MCU ID
 
-The diameter sensor ID must be set in the `diameter_sensor.cfg` file for the sensors to connect properly. Below is a code snippet from the top of the file. The `<replace_with_your_id>` should be replaced with diameter sensor MCU device id which can be found using `ls /dev/serial/by-id/` and should look something like `usb-Klipper_rp2040_45474150568D352A-if00`
+The diameter sensor ID must be set in the `diameter_sensor.cfg` file for the sensors to connect properly. Below is a code snippet from the top of the file. The `<replace_with_your_id>` should be replaced with diameter sensor MCU device id which can be found by running `ls /dev/serial/by-id/` in the linux terminal. The resulting device ID should look something like `usb-Klipper_rp2040_45474150568D352A-if00`.
 
 ```
 # Include the following line in your printer.cfg file
