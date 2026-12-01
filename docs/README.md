@@ -310,8 +310,8 @@ These packages are required to run essential add-ons and are not included in the
 An installer python script, `installer.py` is included in this repository, and copies over all the custom klipper extras into the active klipper installation. To use it follow these instructions - 
 
 1. run `cd` to navigate to the home directory
-2. run `git clone https://github.com/tmgerry/FeedForwardFilamentCorrection` to clone the repository
-3. run `cd FeedForwardFilamentCorrection/ && python3 installer.py && cd && sudo service klipper restart` to complete the add on installation
+2. run `git clone https://github.com/tmgerry/FeedForwardFilamentCorrection` to clone the repository - If you get an error like `fatal: destination path 'FeedForwardFilamentCorrection' already exists and is not an empty directory.` that just means you already have the repository downloaded, and you can go on to step 3. If you prefer, you can run `cd && rm -rf FeedForwardFilamentCorrection/` to remove the folder, and repeat this step for a clean install.
+3. run `cd && cd FeedForwardFilamentCorrection/ && python3 installer.py && cd && sudo service klipper restart` to complete the add on installation
 
 ## Klipper Firmware Installation
 
