@@ -410,7 +410,24 @@ cal_slope_2: -1.374351e-05  # Sensor 1
 cal_intercept_2: 2.067393   # Sensor 1
 ```
 
+## Setting Diameter MCU ID
 
+The diameter sensor ID must be set in the `diameter_sensor.cfg` file for the sensors to connect properly. Below is a code snippet from the top of the file. The `<replace_with_your_id>` should be replaced with diameter sensor MCU device id which can be found using `ls /dev/serial/by-id/` and should look something like `usb-Klipper_rp2040_45474150568D352A-if00`
+
+```
+# Include the following line in your printer.cfg file
+#
+# [include diameter_sensor.cfg] # comment out if no diameter sensor is connected
+# 
+
+[mcu diameter_sensor_mcu]
+serial: /dev/serial/by-id/<replace_with_your_id>
+
+[tmag5273_filament_width_sensor]
+# Calibration
+sensor_1_serial_num: <replace_with_sens_1_serial>
+cal_slope_1: -1.385324e-05  # Sensor 0
+```
 
 # Miscellaneous Information
 
