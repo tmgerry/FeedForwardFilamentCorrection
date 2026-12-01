@@ -1,6 +1,6 @@
 # To Run this scrip and restart klipper execute the following command-
 ##
-## cd && cd Feed-Forward-Filament-Diameter/ && python3 installer.py && cd && sudo service klipper restart
+## cd && cd FeedForwardFilamentCorrection/ && python3 installer.py && cd && sudo service klipper restart
 
 
 import shutil
