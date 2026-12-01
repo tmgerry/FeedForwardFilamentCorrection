@@ -311,7 +311,7 @@ An installer python script, `installer.py` is included in this repository, and c
 
 1. run `cd` to navigate to the home directory
 2. run `git clone https://github.com/tmgerry/FeedForwardFilamentCorrection` to clone the repository
-3. run `cd Feed-Forward-Filament-Diameter/ && python3 installer.py && cd && sudo service klipper restart` to complete the add on installation
+3. run `cd FeedForwardFilamentCorrection/ && python3 installer.py && cd && sudo service klipper restart` to complete the add on installation
 
 ## Klipper Firmware Installation
 
