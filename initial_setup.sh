@@ -1,4 +1,3 @@
-
 #!/bin/bash
 #
 # 
@@ -10,4 +9,4 @@ cd
 source ~/klippy-env/bin/activate
 which python3
 pip3 install pandas numpy
-cd && cd Feed-Forward-Filament-Diameter/ && python3 klipper-internal-files/installer.py && cd && service klipper restart
+cd && cd FeedForwardFilamentCorrection/ && python3 installer.py && cd && service klipper restart
