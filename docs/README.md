@@ -247,22 +247,9 @@ Install **64-bit Raspberry Pi OS Lite** (No GUI).
 
 ### Klipper Software Installation
 
-1. Open an SSH terminal to the Raspberry Pi. Follow the instructions on the [KIAUH (Klipper Installation And Update Helper) repository](https://github.com/dw-0/kiauh) to download the script.
-2. Launch KIAUH by executing `./kiauh/kiauh.sh` in the terminal.
-
-<img width="482" height="488" alt="KIAUH Main Menu" src="/docs/figures/kiauh_1.png" />
-
-3. Enter `1` to access the Installation menu. 
-
-<img width="472" height="319.5" alt="KIAUH Installation Menu" src="/docs/figures/kiauh_2.png" />
-
-4. You will need to install **Klipper (1)**, **Moonraker (2)**, and **Mainsail (3)**.
-5. Press `1` to install Klipper. When prompted for the number of instances, enter `1`. If warned that the "current user is not in the group," enter `y` to proceed. Upon completion, you will return to the Installation menu.
-6. Press `2` to install Moonraker.
-7. Press `3` to install Mainsail. When prompted to "use special macros" (the standard Mainsail config file), enter `y`. When asked for the port Mainsail should be served on, press `Enter` to accept the default.
-8. Once all installations are complete, press `b` to return to the KIAUH main menu, which will now display your installed components.
-
-<img width="458.5" height="480.5" alt="KIAUH Installed Status" src="/docs/figures/kiauh_3.png" />
+1. On the raspberry pi terminal run `sudo apt install git` to install git
+1. Run `cd && git clone https://github.com/tmgerry/FeedForwardFilamentCorrection` to copy the repository to the home directory.
+1. Run `cd FeedForwardFilamentCorrection/ && chmod +x initial_setup.sh && ./initial_setup.sh` to enter the repository, make the installer executable, and run the installer. The installer will fully install klipper, the FFC addons, and the template configurations for a Prusa MK4 Printer.
 
 
 
@@ -296,22 +283,6 @@ cors_domains:
     *://my.mainsail.xyz
     *://app.fluidd.xyz
 ```
-
-
-### Adding packages to klipper environment
-
-These packages are required to run essential add-ons and are not included in the default klipper python environment.
-
-1. run the following command `source klippy-env/bin/activate && pip3 install numpy scipy pandas`
-
-
-### Running the Add-on/Extras installer
-
-An installer python script, `installer.py` is included in this repository, and copies over all the custom klipper extras into the active klipper installation. To use it follow these instructions - 
-
-1. run `cd` to navigate to the home directory
-2. run `git clone https://github.com/tmgerry/FeedForwardFilamentCorrection` to clone the repository - If you get an error like `fatal: destination path 'FeedForwardFilamentCorrection' already exists and is not an empty directory.` that just means you already have the repository downloaded, and you can go on to step 3. If you prefer, you can run `cd && rm -rf FeedForwardFilamentCorrection/` to remove the folder, and repeat this step for a clean install.
-3. run `cd && cd FeedForwardFilamentCorrection/ && python3 installer.py && cd && sudo service klipper restart` to complete the add on installation
 
 ## Klipper Firmware Installation
 
@@ -369,16 +340,6 @@ Sparkfun uses a different flash chip on their board than a standard RP2040 pico 
 
 
 
-## Additional Klipper Setup Steps
-
-### SciPy install for LoadCell 
-   1. SciPy python package required in the klipper enviorment and will cause an error if missing:
-   1. In linux/pi terminal navigate to the klipper enviorment bin file using 'cd ~/klippy-env/bin'
-   1. Install the SciPy package using './python -m pip install scipy'
-   1. Restart the klipper service using 'sudo systemctl restart klipper'
-
-
-
 # Printer Configuration and Tuning
 
 There are several tuning and configuration steps required for each printer.
@@ -399,7 +360,9 @@ If a printer does not home well with the example configuration, some fine tuning
 
 Complete documentation for this process is availaible in the [Klipper Documentation](https://www.klipper3d.org/TMC_Drivers.html#configure-printercfg-for-sensorless-homing) Homing speed should be kept the same as the example configuration, but stall guard thresholds can be tuned.
 
-## Loading Diameter Sensor Calibration Values
+## Diameter Sensor Setup
+
+### Loading Diameter Sensor Calibration Values
 
 Calibration values created from the 3 point calibration R script must be imported into the diameter_sensor.cfg file. These configuration values are critical, and must match the correct physical sensor. **Sensor 2** referenced in the config by `cal_slope_2` and `cal_intercept_2` is the sensor with a modified IC that has address `0x78`, **Sensor 2** in the config is the sensor that is above 
 
@@ -417,7 +380,7 @@ cal_slope_2: -1.374351e-05  # Sensor 1
 cal_intercept_2: 2.067393   # Sensor 1
 ```
 
-## Setting Diameter MCU ID
+### Setting Diameter MCU ID
 
 The diameter sensor ID must be set in the `diameter_sensor.cfg` file for the sensors to connect properly. Below is a code snippet from the top of the file. The `<replace_with_your_id>` should be replaced with diameter sensor MCU device id which can be found by running `ls /dev/serial/by-id/` in the linux terminal. The resulting device ID should look something like `usb-Klipper_rp2040_45474150568D352A-if00`.
 
@@ -435,6 +398,11 @@ serial: /dev/serial/by-id/<replace_with_your_id>
 sensor_1_serial_num: <replace_with_sens_1_serial>
 cal_slope_1: -1.385324e-05  # Sensor 0
 ```
+
+## Load Cell 
+
+Refer to [klipper documentation](https://www.klipper3d.org/Load_Cell.html) for calibrating the load cell.
+
 
 # Miscellaneous Information
 

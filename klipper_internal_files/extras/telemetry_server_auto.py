@@ -9,6 +9,7 @@ import traceback
 import numpy as np
 from datetime import datetime
 import json
+import zipfile
 
 class TelemetryServerAuto:
     def __init__(self, config):
@@ -33,6 +34,8 @@ class TelemetryServerAuto:
         self.mk4_fan_tracking = config.getboolean("mk4_fan_tracking", False)
         self.mk4_thermal_project_fan_tracking = config.getboolean("mk4_thermal_project_fan_tracking", False)
         self.sd_card_flush_time = config.get("sd_card_flush_time", 5)
+        self.compress_logs = config.getboolean("compress_logs", True)
+        self.delete_csv_after_zip = config.getboolean("delete_csv_after_zip", True)
 
         self.width_sensor = None
         self.env_sensor = None
@@ -43,6 +46,7 @@ class TelemetryServerAuto:
         # Object placeholders
         self.current_header = ""
         self.initialize_logs = True
+        self.lc_last_time = None      # time of the newest load cell sample already logged
         self.last_error_time = 0.0
         self.gcode_file_name = "NA"
         self.bed_mesh_params = "NA"
@@ -165,6 +169,7 @@ class TelemetryServerAuto:
                         pass
                     self.is_printing = False
                     self.initialize_logs = True
+                    self.lc_last_time = None
                 return eventtime + 1.0
             
             self.is_printing = True
@@ -329,13 +334,40 @@ class TelemetryServerAuto:
                 load_cell_buffer = self.load_cell_probe._load_cell._telemetry_buffer
                 load_cell_status = self.load_cell_probe._load_cell.get_status(eventtime)
 
-                if load_cell_buffer is not None:
-                    data["load_cell_buffer"] = f'"{load_cell_buffer}"'
-                    load_cell_buffer = np.array(load_cell_buffer)
-                    load_cell_force = np.mean(load_cell_buffer[:,1])
+                if load_cell_buffer is not None and len(load_cell_buffer) > 0:
+                    # Only take samples newer than the last one logged. Walk the deque
+                    # from the newest end and stop at the first already-logged sample.
+                    new_samples = []
+                    for s in reversed(load_cell_buffer):
+                        if self.lc_last_time is not None and s[0] <= self.lc_last_time:
+                            break
+                        new_samples.append(s)
+                    new_samples.reverse()
+
+                    # If the oldest sample still in the deque is newer than the last one we
+                    # logged, the deque wrapped between ticks and samples were lost
+                    dropped = 0
+                    if self.lc_last_time is not None and load_cell_buffer[0][0] > self.lc_last_time:
+                        sps = self.load_cell_probe._load_cell.sensor.get_samples_per_second()
+                        dropped = max(0, int(round((load_cell_buffer[0][0] - self.lc_last_time) * sps)) - 1)
+
+                    if new_samples:
+                        self.lc_last_time = new_samples[-1][0]
+
+                    # New samples only, as [[time, grams, counts, tare_counts], ...]
+                    # Quoted so the commas inside the list stay in one CSV field
+                    data["load_cell_buffer"] = '"[' + ",".join(
+                        f"[{s[0]:.6f},{s[1]:.3f},{s[2]},{s[3]}]" if s[1] is not None
+                        else f"[{s[0]:.6f},null,{s[2]},{s[3]}]"
+                        for s in new_samples) + ']"'
+                    data["load_cell_new_samples"] = f"{len(new_samples)}"
+                    data["load_cell_dropped_samples"] = f"{dropped}"
+                    load_cell_force = np.mean([s[1] for s in load_cell_buffer])
                     data["load_cell_force_g_avg"] = f"{load_cell_force}"
                 else:
-                    data["load_cell_buffer"] = f'"err"'
+                    data["load_cell_buffer"] = '"[]"'
+                    data["load_cell_new_samples"] = "0"
+                    data["load_cell_dropped_samples"] = "0"
                     data["load_cell_force_g_avg"] = f"err"
                     
                 data["load_cell_calibrated"] = f"{load_cell_status.get('is_calibrated', error_state)}"
@@ -445,7 +477,7 @@ class TelemetryServerAuto:
                         f.write(f'# Printer Config: "{self.config_data}"\n')
                         f.write("# --- Start of Build Metadata ---\n")
                         f.write(self.current_header)
-                    
+
                     # Write the first line of data we already pulled from the queue
                     f.write(first_line)
                     
@@ -478,7 +510,58 @@ class TelemetryServerAuto:
                 logging.error(f"Telemetry Server Background Thread: File writing error: {e}")
                 if self.gcode_console_info:
                     self.safe_respond_info(f"Telemetry Server Background Thread: File writing error: {e}")
-    
+
+            # CSV is closed: compress it in its own thread so the logger is
+            # immediately free for the next print
+            if self.compress_logs and os.path.isfile(filename):
+                zip_thread = threading.Thread(target=self._compress_log, args=([filename],))
+                zip_thread.daemon = False  # let an in-progress zip finish if Klipper exits
+                zip_thread.start()
+
+    # -------------------------------------------------------------------------
+    # COMPRESSION THREAD (one per finished log)
+    # -------------------------------------------------------------------------
+    def _compress_log(self, csv_paths):
+        # One zip per print, named after the main log, holding every file for that print
+        zip_path = os.path.splitext(csv_paths[0])[0] + ".zip"
+        tmp_path = zip_path + ".part"
+        try:
+            t0 = time.time()
+            # Write to a temp name first so a half-written zip is never mistaken for a good one
+            with zipfile.ZipFile(tmp_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+                for csv_path in csv_paths:
+                    zf.write(csv_path, arcname=os.path.basename(csv_path))
+            # Verify the archive before touching the original CSVs
+            with zipfile.ZipFile(tmp_path, "r") as zf:
+                bad = zf.testzip()
+            if bad is not None:
+                raise RuntimeError(f"zip verification failed on {bad}")
+            os.replace(tmp_path, zip_path)
+
+            csv_size = sum(os.path.getsize(p) for p in csv_paths)
+            zip_size = os.path.getsize(zip_path)
+            if self.delete_csv_after_zip:
+                for csv_path in csv_paths:
+                    os.remove(csv_path)
+
+            names = ", ".join(os.path.basename(p) for p in csv_paths)
+            msg = (f"Telemetry Server: Compressed {names} -> "
+                   f"{os.path.basename(zip_path)} ({csv_size/1e6:.1f} MB -> {zip_size/1e6:.1f} MB, "
+                   f"{time.time()-t0:.1f} s)")
+            logging.info(msg)
+            if self.gcode_console_info:
+                self.safe_respond_info(msg)
+        except Exception as e:
+            # Leave the original CSVs in place if anything went wrong
+            try:
+                if os.path.exists(tmp_path):
+                    os.remove(tmp_path)
+            except OSError:
+                pass
+            logging.error(f"Telemetry Server: Compression failed for {csv_paths}: {e}")
+            if self.gcode_console_info:
+                self.safe_respond_info(f"Telemetry Server: Compression failed for {csv_paths}: {e}")
+
     def safe_respond_info(self, msg):
         """Schedules a gcode console response on Klipper's main reactor thread."""
         if self.gcode and self.gcode_console_info:
